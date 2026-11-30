@@ -1,0 +1,5 @@
+<form method="post">
+    {% csrf_token %}
+    Удалить {{ book.title }}?
+     <button type="submit">Удалить</button>
+</form>

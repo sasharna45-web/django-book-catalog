@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <form method="post">
+    {% csrf_token %}
+    {{ form.title }}
+    <h5>Прочитано {{ form.is_read }}</h5>
+    {% if form.errors %}
+    {{ form.errors }}
+    {% endif %}
+    <button type="submit">Сохранить</button>
+    </form>
+</html>

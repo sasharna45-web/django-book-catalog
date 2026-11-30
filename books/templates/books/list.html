@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<h1>Список книг</h1>
+    
+<form method="get" action="{% url 'book_list' %}">
+    <input type="text" name="q" value="{{ request.GET.q }}">
+    <button type="submit">Найти</button>
+    <select name="read">
+    <option value=""> Все </option>
+    <option value="1"> Прочитано </option>
+    <option value="0"> Не прочитано </option>
+    </select>
+</form>
+{% if books %}
+<ul>
+    {% for book in books %}
+    <li>{{ book.title }}
+        {% if book.is_read %}<h5>Прочитано</h5>{% else %}<h5>Не прочитано</h5>{% endif %}
+        <a href="{% url 'book_edit' book.id %}">Изменить название</a>
+         <a href="{% url 'book_delete' book.id %}">Удалить книгу</a> 
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<h5>Список пуст</h5>
+{% endif %}

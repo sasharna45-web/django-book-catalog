@@ -1,0 +1,5 @@
+<a href="{% url 'book_detail' selected_book.id %}"></a>
+<h1>Название книги</h1>
+{{ selected_book.title }}
+{% if selected_book.is_read %}<h5>Прочитано</h5>{% else %}<h5>Не прочитано</h5>{% endif %}
+<a href="{% url 'book_list' %}">Все записи</a>
