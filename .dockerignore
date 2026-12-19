@@ -1,0 +1,35 @@
+# Контроль версий и документация
+.git
+.gitignore
+README.md
+LICENSE
+
+# Сам Docker (чтобы не копировать их внутрь образа)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Секреты и локальные конфиги
+.env
+.env.*
+*.pem
+*.key
+
+# Зависимости и кэш (они должны ставиться внутри контейнера с нуля)
+node_modules
+__pycache__
+*.pyc
+.venv
+venv
+vendor
+db.sqlite3
+
+# Артефакты сборки, логи и IDE
+dist
+build
+*.log
+.vscode
+.idea
+.DS_Store
+db/*.sqlite3*
+dbdb.sqlite3*

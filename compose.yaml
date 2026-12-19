@@ -1,0 +1,15 @@
+services:
+  backend:
+    image: my-book:1.0
+    volumes:
+      - db_data:/app/db/
+    ports:
+      - "9010:8080"
+    env_file:
+      - .env
+    command: >
+      sh -c "python manage.py migrate &&
+            python manage.py runserver 0.0.0.0:8080"
+volumes:
+  db_data:
+  catalog_data:
