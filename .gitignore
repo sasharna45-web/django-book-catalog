@@ -8,3 +8,6 @@ __pycache__/
 /db.sqlite3*
 /.env
 /.env.*
+!/.env.example
+/db/*.sqlite3*
+/dbdb.sqlite3*

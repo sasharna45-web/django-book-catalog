@@ -5,9 +5,9 @@
     <input type="text" name="q" value="{{ request.GET.q }}">
     <button type="submit">Найти</button>
     <select name="read">
-    <option value=""> Все </option>
-    <option value="1"> Прочитано </option>
-    <option value="0"> Не прочитано </option>
+    <option value=""{% if request.GET.read == '' %} selected{% endif %}> Все </option>
+    <option value="1"{% if request.GET.read == '1' %} selected{% endif %}> Прочитано </option>
+    <option value="0"{% if request.GET.read == '0' %} selected{% endif %}> Не прочитано </option>
     </select>
 </form>
 {% if books %}
